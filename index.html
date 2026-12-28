@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Barat | Sibghatullah &amp; Sehrish</title>
+  <meta name="theme-color" content="#59061b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Great+Vibes&amp;family=Noto+Nastaliq+Urdu:wght@500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{--wine:#160107;--crimson:#680724;--gold:#e6bd54;--cream:#fff8ed}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{min-height:100vh;overflow-x:hidden;color:var(--cream);font-family:"Cormorant Garamond",Georgia,serif;text-align:center;background:radial-gradient(circle at 50% -10%,#820a2b 0,#420411 42%,#120105 100%)}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e6bd54'%3E%3Cpath d='M50 4 96 50 50 96 4 50Z'/%3E%3Ccircle cx='50' cy='50' r='19'/%3E%3C/g%3E%3C/svg%3E");background-size:100px}
+    .topbar{position:fixed;z-index:30;left:12px;right:12px;top:12px;display:flex;justify-content:space-between}
+    .pill{border:1px solid var(--gold);border-radius:999px;padding:9px 14px;background:rgba(35,2,10,.88);color:#fff3bd;font:700 14px Georgia;cursor:pointer}
+    #gate{position:fixed;z-index:100;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#120105}
+    .door{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#24020a 0 22px,#6a0823 23px 43px,#24020a 44px);border:8px double var(--gold);transition:transform 1.5s cubic-bezier(.77,0,.175,1)}
+    .door.left{left:0}.door.right{right:0}
+    #gate.open .left{transform:translateX(-105%)}#gate.open .right{transform:translateX(105%)}
+    #gate.open .plaque{opacity:0;transform:scale(.82)}#gate.done{display:none}
+    .plaque{position:relative;z-index:2;width:min(88vw,440px);padding:44px 24px 36px;border:3px solid var(--gold);border-radius:220px 220px 24px 24px;background:linear-gradient(160deg,#680724,#1b0108);box-shadow:0 30px 80px #000;transition:.65s}
+    .crest{width:92px;height:92px;margin:0 auto 14px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#fff3bd;font-family:"Great Vibes",cursive;font-size:34px;box-shadow:0 0 28px #b48825}
+    .gold{background:linear-gradient(120deg,#9c7011,#fff3bd,#e6bd54,#fff8d1,#94620c);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 8px #000)}
+    .script{font-family:"Great Vibes",cursive;font-weight:400}
+    .open{width:86px;height:86px;border:0;border-radius:50%;margin-top:20px;background:radial-gradient(circle at 30% 25%,#fff7c7,#e6bd54,#8f670e);box-shadow:0 0 0 7px rgba(230,189,84,.22),0 12px 28px #000;color:#24020a;font:900 15px Georgia;cursor:pointer;animation:pulse 2s infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 15px rgba(230,189,84,.08),0 12px 35px #fff3bd}}
+    canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+    main{max-width:580px;margin:auto;padding:70px 16px 60px}
+    .card{position:relative;margin:30px 0;padding:44px 22px;border:2px solid var(--gold);border-radius:24px;background:linear-gradient(155deg,rgba(103,7,36,.94),rgba(27,1,8,.97));box-shadow:0 22px 48px rgba(0,0,0,.7),inset 0 0 35px rgba(230,189,84,.11);overflow:hidden}
+    .card:before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,243,189,.38);border-radius:16px;pointer-events:none}
+    .hero{border-radius:280px 280px 24px 24px;padding-top:75px}
+    .reveal{opacity:0;transform:translateY(28px);transition:.8s}.reveal.visible{opacity:1;transform:none}
+    .banner{display:inline-block;margin:10px 0 16px;padding:7px 18px;border-block:1px solid var(--gold);color:#fff3bd;font-size:.78rem;letter-spacing:2px;text-transform:uppercase}
+    .urdu{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;line-height:2.2}
+    .name{display:block;font-size:64px;line-height:1.1}.surname{display:block;font-size:16px;letter-spacing:4px;color:#fff3bd}.and{display:block;margin:5px;font-size:38px;color:#fff3bd}
+    .parents{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(230,189,84,.45)}
+    .parent{margin:7px;font-size:20px;color:#fff3bd}.parent b{font-family:"Great Vibes";font-size:28px;color:#fff8ed}
+    .scratch{position:relative;width:min(296px,82vw);height:180px;margin:20px auto 5px;border:3px solid var(--gold);border-radius:148px 148px 18px 18px;overflow:hidden;background:#fff7dc;color:#59061b;display:flex;flex-direction:column;justify-content:center}
+    .scratch strong{font-size:16px;letter-spacing:2px}.scratch em{display:block;font-family:"Great Vibes";font-size:38px}.scratch small{font-weight:bold;letter-spacing:1px}
+    #scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+    .timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}.unit{border:1px solid rgba(230,189,84,.45);border-radius:12px;padding:12px 3px;background:rgba(230,189,84,.08)}.unit b{display:block;color:#fff3bd;font-size:27px}.unit span{font-size:12px;text-transform:uppercase}
+    .track{position:relative;text-align:left;margin:20px auto 0;padding-left:30px;max-width:390px}.track:before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(transparent,var(--gold),transparent)}
+    .event{position:relative;margin-bottom:16px;padding:13px 16px;border:1px solid rgba(230,189,84,.36);border-radius:12px;background:rgba(230,189,84,.08)}.event:before{content:"";position:absolute;left:-25px;top:50%;width:11px;height:11px;transform:translateY(-50%) rotate(45deg);background:#fff3bd}.event time{color:#fff3bd;font-weight:bold}.event div{font-size:20px}
+    .venue{margin:18px 0;padding:18px;border:1px solid rgba(230,189,84,.4);border-radius:14px;background:rgba(0,0,0,.22)}.venue h3{color:#fff3bd;font-size:23px}.venue p{font-size:17px;margin-top:5px}.venue small{display:inline-block;margin-top:10px;padding:5px 12px;border:1px solid rgba(230,189,84,.4);border-radius:20px;color:#fff3bd}
+    .cta{display:inline-flex;align-items:center;justify-content:center;margin:7px 4px;padding:13px 20px;border:1px solid var(--gold);border-radius:30px;background:linear-gradient(135deg,#fff3bd,#e6bd54,#9c7011);color:#24020a;font:700 13px Georgia;text-decoration:none;cursor:pointer}.cta.outline{background:transparent;color:#fff3bd}
+    .guests{display:flex;align-items:center;justify-content:center;gap:22px;margin:18px}.guests button{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;background:rgba(230,189,84,.12);color:#fff3bd;font-size:24px;cursor:pointer}.guests b{color:#fff3bd;font-size:28px}
+    .sign{font-family:"Great Vibes";font-size:30px;color:#fff3bd;margin-top:24px}
+    @media(max-width:420px){.name{font-size:54px}.card{padding-inline:17px}.topbar{top:8px}.unit b{font-size:23px}}
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div id="gate">
+    <div class="door left"></div><div class="door right"></div>
+    <div class="plaque">
+      <div class="crest">S &amp; S</div>
+      <div class="banner">Rajpoot Janjua Families</div>
+      <h1 class="script gold" style="font-size:43px">Sibghatullah &amp; Sehrish</h1>
+      <p style="color:#fff3bd;margin-top:8px">Barat • 13th March 2027</p>
+      <button class="open" onclick="openGate()">OPEN</button>
+      <p style="margin-top:12px;color:#fff3bd;font-size:13px;letter-spacing:2px">TAP ROYAL SEAL TO ENTER</p>
+    </div>
+  </div>
+  <div class="topbar"><button class="pill" id="music" onclick="toggleMusic()">♪ Aaj Sajeya</button><button class="pill" onclick="toggleLang()" id="lang">اردو</button></div>
+  <main>
+    <section class="card hero reveal visible">
+      <p style="font-size:28px;color:#fff3bd">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <div class="banner" data-en="A Union of Rajpoot Janjua Families" data-ur="راجپوت جنجوعہ خاندانوں کا حسین سنگم">A Union of Rajpoot Janjua Families</div>
+      <p data-en="With the boundless blessings of Almighty Allah, we cordially request the honour of your presence at the Barat ceremony of" data-ur="اللہ تعالیٰ کے فضل و کرم سے ہم آپ کو بارات کی پُرمسرت تقریب میں شرکت کی پُرخلوص دعوت دیتے ہیں">With the boundless blessings of Almighty Allah, we cordially request the honour of your presence at the Barat ceremony of</p>
+      <div style="margin:18px 0">
+        <span class="script gold name">Sibghatullah</span><span class="surname">RAJPOOT JANJUA</span>
+        <span class="and">&amp;</span><span class="script gold name">Sehrish</span>
+      </div>
+      <div class="parents">
+        <p class="parent" data-en="Groom: Son of" data-ur="دولہا: فرزندِ عصمت اللہ">Groom: Son of <b>Asmatullah</b></p>
+        <p class="parent" data-en="Bride: Daughter of" data-ur="دلہن: دخترِ عبدالرزاق عنایت اللہ">Bride: Daughter of <b>Abdul Razzaq Inayatullah</b></p>
+      </div>
+    </section>
+    <section class="card reveal">
+      <p style="font-size:23px;color:#fff3bd">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+      <p style="margin-top:12px;font-style:italic" data-en="“And He placed between you affection and mercy.” — Surah Ar-Rum 30:21" data-ur="اور تمہارے درمیان محبت اور رحمت رکھ دی۔ — سورۃ الروم 30:21">“And He placed between you affection and mercy.” — Surah Ar-Rum 30:21</p>
+    </section>
+    <section class="card reveal">
+      <h2 class="script gold" style="font-size:44px" data-en="Save The Date" data-ur="تاریخ یاد رکھیے">Save The Date</h2>
+      <p data-en="Gently rub the gold foil to reveal the date" data-ur="تاریخ دیکھنے کے لیے سنہری ورق کھرچیں">Gently rub the gold foil to reveal the date</p>
+      <div class="scratch">
+        <strong>SATURDAY</strong><em>13th March 2027</em><small>ROYAL BARAT CEREMONY</small>
+        <canvas id="scratchCanvas" width="296" height="180"></canvas>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2 class="script gold" style="font-size:42px" data-en="Counting The Moments" data-ur="خوشیوں کے لمحات">Counting The Moments</h2>
+      <div class="timer"><div class="unit"><b id="days">00</b><span>Days</span></div><div class="unit"><b id="hours">00</b><span>Hours</span></div><div class="unit"><b id="mins">00</b><span>Mins</span></div><div class="unit"><b id="secs">00</b><span>Secs</span></div></div>
+    </section>
+    <section class="card reveal">
+      <h2 class="script gold" style="font-size:44px" data-en="Silsila-e-Taqreeb" data-ur="سلسلۂ تقریب">Silsila-e-Taqreeb</h2>
+      <div class="track">
+        <div class="event"><time>7:00 PM</time><div data-en="Istaqbal-e-Barat" data-ur="استقبالِ بارات">Istaqbal-e-Barat</div></div>
+        <div class="event"><time>8:00 PM</time><div data-en="Ziyafat-e-Tuam (Royal Dinner)" data-ur="ضیافتِ طعام">Ziyafat-e-Tuam (Royal Dinner)</div></div>
+        <div class="event"><time>9:30 PM</time><div data-en="Rasm-e-Rukhsati" data-ur="رسمِ رخصتی">Rasm-e-Rukhsati</div></div>
+      </div>
+    </section>
+    <section class="card reveal">
+      <h2 class="script gold" style="font-size:44px" data-en="The Royal Venue" data-ur="مقامِ تقریب">The Royal Venue</h2>
+      <div class="venue"><h3>Al Falah Marquee</h3><p>Kala Road, Basantpur, Kapurowali, Sialkot</p><small>📍 GCMX+WFM • Sialkot</small></div>
+      <a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=GCMX%2BWFM%2C+Kala+Road%2C+Basantpur%2C+Kapurowali%2C+Sialkot" target="_blank" rel="noopener">🗺️ Google Maps</a>
+      <button class="cta outline" onclick="downloadCalendar()">📅 Save to Calendar</button>
+    </section>
+    <section class="card reveal">
+      <h2 class="script gold" style="font-size:44px" data-en="Kindly Confirm" data-ur="براہِ کرم اطلاع دیں">Kindly Confirm</h2>
+      <p data-en="Select number of guests attending from your family:" data-ur="تشریف لانے والے مہمانوں کی تعداد منتخب کریں">Select number of guests attending from your family:</p>
+      <div class="guests"><button onclick="updateGuests(-1)">−</button><b id="guestCount">1</b><button onclick="updateGuests(1)">+</button></div>
+      <button class="cta" onclick="sendWhatsApp()">💬 Confirm on WhatsApp</button>
+    </section>
+    <p class="sign">With Warm Regards • Rajpoot Janjua Family</p>
+  </main>
+  <script>
+    function openGate(){
+      const gate=document.getElementById('gate');
+      gate.classList.add('open');
+      launchFireworks();
+      toggleMusic();
+      setTimeout(()=>gate.classList.add('done'),1500);
+    }
+
+    let isUrdu=false;
+    function toggleLang(){
+      isUrdu=!isUrdu;
+      document.getElementById('lang').textContent=isUrdu?'English':'اردو';
+      document.querySelectorAll('[data-en]').forEach(el=>{
+        el.textContent=isUrdu?el.dataset.ur:el.dataset.en;
+        el.classList.toggle('urdu',isUrdu);
+      });
+    }
+
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')});
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    const canvas=document.getElementById('scratchCanvas');
+    const ctx=canvas.getContext('2d');
+    const foil=ctx.createLinearGradient(0,0,296,180);
+    foil.addColorStop(0,'#b8861b');foil.addColorStop(.35,'#fff6c7');
+    foil.addColorStop(.7,'#e6bd54');foil.addColorStop(1,'#fff3b8');
+    ctx.fillStyle=foil;ctx.fillRect(0,0,296,180);
+    ctx.fillStyle='#59061b';ctx.font='bold 15px Georgia';ctx.textAlign='center';
+    ctx.fillText('SCRATCH GOLD FOIL',148,105);
+    let scratching=false;
+    function scratch(e){
+      if(!scratching)return;
+      if(e.cancelable)e.preventDefault();
+      const rect=canvas.getBoundingClientRect();
+      const point=e.touches?e.touches[0]:e;
+      ctx.globalCompositeOperation='destination-out';
+      ctx.beginPath();
+      ctx.arc((point.clientX-rect.left)*296/rect.width,(point.clientY-rect.top)*180/rect.height,24,0,Math.PI*2);
+      ctx.fill();
+    }
+    canvas.addEventListener('mousedown',()=>scratching=true);
+    canvas.addEventListener('mousemove',scratch);
+    canvas.addEventListener('touchstart',e=>{scratching=true;scratch(e)},{passive:false});
+    canvas.addEventListener('touchmove',scratch,{passive:false});
+    window.addEventListener('mouseup',()=>scratching=false);
+    window.addEventListener('touchend',()=>scratching=false);
+
+    const target=new Date('2027-03-13T19:00:00').getTime();
+    function updateCountdown(){
+      const diff=Math.max(0,target-Date.now());
+      document.getElementById('days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+      document.getElementById('hours').textContent=String(Math.floor(diff/3600000)%24).padStart(2,'0');
+      document.getElementById('mins').textContent=String(Math.floor(diff/60000)%60).padStart(2,'0');
+      document.getElementById('secs').textContent=String(Math.floor(diff/1000)%60).padStart(2,'0');
+    }
+    updateCountdown();setInterval(updateCountdown,1000);
+
+    let guests=1;
+    function updateGuests(change){
+      guests=Math.max(1,guests+change);
+      document.getElementById('guestCount').textContent=guests;
+    }
+    function sendWhatsApp(){
+      const message=`Assalam-o-Alaikum! We confirm our attendance for the Barat of Sibghatullah Rajpoot Janjua and Sehrish on 13th March 2027 at Al Falah Marquee, Sialkot. Total guests: ${guests}.`;
+      window.open(`https://wa.me/923315138494?text=${encodeURIComponent(message)}`,'_blank');
+    }
+    function downloadCalendar(){
+      const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270313T140000Z','DTEND:20270313T180000Z','SUMMARY:Barat Ceremony - Sibghatullah & Sehrish','LOCATION:Al Falah Marquee, GCMX+WFM, Kala Road, Basantpur, Kapurowali, Sialkot','DESCRIPTION:A Union of Rajpoot Janjua Families','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+      const link=document.createElement('a');link.href=url;link.download='Sibghatullah-Sehrish-Barat.ics';link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+
+    let musicFrame=null,musicPlaying=false;
+    function toggleMusic(){
+      if(!musicFrame){
+        musicFrame=document.createElement('iframe');
+        musicFrame.width='1';musicFrame.height='1';
+        musicFrame.style.cssText='position:fixed;bottom:0;left:0;opacity:.01';
+        musicFrame.allow='autoplay';
+        musicFrame.src='https://www.youtube.com/embed/8mYeTuzBQr4?autoplay=1&loop=1&playlist=8mYeTuzBQr4';
+        document.body.appendChild(musicFrame);musicPlaying=true;
+      }else{
+        musicPlaying=!musicPlaying;
+        musicFrame.style.display=musicPlaying?'block':'none';
+      }
+      document.getElementById('music').textContent=musicPlaying?'♪ Aaj Sajeya (On)':'♪ Play Aaj Sajeya';
+    }
+
+    const fx=document.getElementById('fx'),fxCtx=fx.getContext('2d');
+    let sparks=[];
+    function resizeFx(){fx.width=innerWidth;fx.height=innerHeight}
+    addEventListener('resize',resizeFx);resizeFx();
+    function launchFireworks(){
+      for(let b=0;b<4;b++)setTimeout(()=>{
+        const cx=fx.width*(.2+Math.random()*.6),cy=fx.height*(.15+Math.random()*.35);
+        for(let i=0;i<38;i++){
+          const angle=i*Math.PI*2/38,speed=2+Math.random()*4;
+          sparks.push({x:cx,y:cy,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1,size:1+Math.random()*2});
+        }
+      },b*260);
+    }
+    function render(){
+      fxCtx.clearRect(0,0,fx.width,fx.height);
+      for(let i=sparks.length-1;i>=0;i--){
+        const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.05;s.life-=.018;
+        if(s.life<=0){sparks.splice(i,1);continue}
+        fxCtx.beginPath();fxCtx.arc(s.x,s.y,s.size,0,Math.PI*2);
+        fxCtx.fillStyle=`rgba(255,243,189,${s.life})`;fxCtx.fill();
+      }
+      requestAnimationFrame(render);
+    }render();
+  </script>
+</body>
+</html>
